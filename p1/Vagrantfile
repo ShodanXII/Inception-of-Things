@@ -1,7 +1,11 @@
 Vagrant.configure("2") do |config|
-	config.vm.box = "debian/bookworm64"
+	config.vm.box = "debian/trixie64"
+	config.vm.box_url = File.expand_path("~/debian13-libvirt.box")
+	config.vm.box_download_checksum_type = "sha256"
+	config.vm.box_download_checksum = "69ece6e82bed2511b053c305d256cba6772abecbd424de59675630d44bc8b022"
+	config.vm.box_check_update = false
 	config.vm.provider :libvirt do |vm|
-		vm.cpu = 1
+		vm.cpus = 1
 		vm.memory = 1024
 	end
 
